@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A New Year Surprise ❤️</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;
+    font-family:Georgia,'Times New Roman',serif;color:#fff8e9;
+    background:
+      radial-gradient(ellipse at 18% 18%,#283b68 0%,transparent 38%),
+      radial-gradient(ellipse at 82% 78%,#51304e 0%,transparent 42%),
+      linear-gradient(145deg,#080e20,#11152b 55%,#21152b);
+  }
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(#f8dca2 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);
+    background-size:73px 73px,119px 119px;background-position:0 0,35px 48px}
+  .glow{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(95px);opacity:.2;pointer-events:none}
+  .g1{background:#d9a84f;top:-150px;left:-100px}.g2{background:#9a5d9a;right:-150px;bottom:-160px}
+  .wrap{width:min(92vw,590px);text-align:center;position:relative;z-index:2;padding:42px 30px 48px;
+    border:1px solid #d7b87555;border-radius:30px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+    box-shadow:0 25px 90px #0005,inset 0 1px #ffffff18;backdrop-filter:blur(10px)}
+  .eyebrow{letter-spacing:.28em;text-transform:uppercase;font:600 10px Arial,sans-serif;color:#e5c88c;margin-bottom:22px}
+  .ornament{font-size:30px;color:#e9c77e;margin-bottom:14px;text-shadow:0 0 24px #e9c77e88}
+  h1{font-size:clamp(2.3rem,8vw,4.2rem);line-height:1.08;margin:0 0 16px;color:#fff2d4;font-weight:normal;text-shadow:0 5px 35px #e7bf6b33}
+  .intro{font:15px/1.8 Arial,sans-serif;color:#c8c9d8;margin:0 auto 30px;max-width:390px}
+  button{border:1px solid #f0d59a;background:linear-gradient(120deg,#b58a49,#e0bd79 55%,#b58a49);
+    color:#20182a;padding:16px 29px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.04em;
+    cursor:pointer;box-shadow:0 10px 32px #d9ae5b33;transition:transform .25s,box-shadow .25s}
+  button:hover{transform:translateY(-3px);box-shadow:0 15px 42px #d9ae5b66}
+  button:active{transform:scale(.97)}
+  .card-stage{position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:#050817c9;backdrop-filter:blur(12px);
+    opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;z-index:5}
+  .card-stage.show{opacity:1;visibility:visible}
+  .card{width:min(92vw,480px);max-height:88vh;overflow:auto;position:relative;padding:46px 34px 38px;
+    color:#3b2b32;text-align:center;border-radius:18px;
+    background:linear-gradient(145deg,#fffaf0,#f4e7d1);
+    border:1px solid #d7b875;box-shadow:0 30px 100px #000a,inset 0 0 0 7px #fff9,inset 0 0 0 8px #d7b875;
+    transform:translateY(55px) rotate(2deg) scale(.78);transition:transform .8s cubic-bezier(.2,.85,.25,1)}
+  .show .card{transform:translateY(0) rotate(0) scale(1)}
+  .card:before,.card:after{content:"✦";position:absolute;color:#bd914b;font-size:23px}
+  .card:before{top:20px;left:24px}.card:after{bottom:20px;right:24px}
+  .tiny{font:700 10px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#a17a43}
+  .card h2{font-size:clamp(2.5rem,10vw,4.1rem);line-height:1.02;margin:20px 0;color:#8b3c48;font-style:italic;font-weight:normal}
+  .card p{font-size:17px;line-height:1.7;margin:13px 0}
+  .love{font-size:2rem;font-style:italic;color:#a33e50;margin-top:22px!important}
+  .close{margin-top:22px;padding:12px 23px;font-size:12px;background:#29314d;color:#fff4d9;border:1px solid #a98a55}
+  .spark{position:fixed;top:-20px;font-size:20px;animation:fall linear forwards;pointer-events:none;z-index:8}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+  .burst{position:fixed;width:5px;height:5px;border-radius:50%;background:#f7d88d;box-shadow:0 0 14px 5px #d9ae5b;animation:pop 1s ease-out forwards;pointer-events:none;z-index:7}
+  @keyframes pop{0%{transform:scale(.2);opacity:1}100%{transform:scale(9);opacity:0}}
+  @media(max-height:650px){.wrap{padding:25px}.card{padding:30px 24px}.card p{font-size:15px}.card h2{margin:12px 0}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<main class="wrap">
+  <div class="ornament">✧ ✦ ✧</div><div class="eyebrow">A little midnight magic · just for you</div>
+  <h1>For my<br>favorite person.</h1>
+  <p class="intro">I made something just for you. Tap the button and open your New Year surprise. ❤️</p>
+  <button id="openBtn">Unwrap your surprise  ✨</button>
+</main>
+
+<section class="card-stage" id="stage" aria-hidden="true">
+  <article class="card">
+    <div class="tiny">A wish from my heart</div>
+    <h2>Happy<br>New Year,<br>my love! ❤️</h2>
+    <p>Here’s to new dreams, bigger adventures, and another year together.</p>
+    <p>I’m so grateful for you — today and always. May your year be filled with happiness, love, laughter, and all the beautiful things life has to offer.</p>
+    <p class="love">I love you! ♥</p>
+    <button class="close" id="closeBtn">Close surprise</button>
+  </article>
+</section>
+<script>
+const stage=document.getElementById('stage');
+function celebrate(){
+  for(let i=0;i<34;i++){
+    const s=document.createElement('span');s.className='spark';
+    s.textContent=['♥','✦','✨','❤'][Math.floor(Math.random()*4)];
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDuration=(2.5+Math.random()*3)+'s';
+    s.style.animationDelay=(Math.random()*.8)+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),6500);
+  }
+  for(let i=0;i<12;i++){
+    const b=document.createElement('i');b.className='burst';
+    b.style.left=(10+Math.random()*80)+'vw';b.style.top=(10+Math.random()*70)+'vh';
+    document.body.appendChild(b);setTimeout(()=>b.remove(),1100);
+  }
+}
+document.getElementById('openBtn').addEventListener('click',()=>{
+  stage.classList.add('show');stage.setAttribute('aria-hidden','false');celebrate();
+});
+document.getElementById('closeBtn').addEventListener('click',()=>{
+  stage.classList.remove('show');stage.setAttribute('aria-hidden','true');
+});
+stage.addEventListener('click',e=>{if(e.target===stage){stage.classList.remove('show');stage.setAttribute('aria-hidden','true')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){stage.classList.remove('show');stage.setAttribute('aria-hidden','true')}});
+</script>
+</body>
+</html>
